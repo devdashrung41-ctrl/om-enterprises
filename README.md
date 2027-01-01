@@ -9,7 +9,8 @@ Premium responsive corporate ecommerce and enquiry experience for OM ENTERPRISES
 - `products.json` — illustrative starter catalogue. Items are demo entries and do not represent confirmed stock, pricing or availability.
 - `catalogue.html` — existing searchable catalogue page.
 - `account-login.html`, `account.html` — existing customer account interface.
-- `admin.html` — secure administrator console for product CRUD, category management, product image uploads and enquiry status updates. Access requires the server-assigned Supabase `app_metadata.role=admin`.
+- `admin-login.html` — owner sign-in with Supabase email/password and authenticator-app MFA (six-digit TOTP).
+- `admin.html` — secure administrator console for product CRUD, category management, product image uploads and enquiry status updates. Access requires the server-assigned Supabase `app_metadata.role=admin` and MFA assurance level `aal2`.
 - `supabase/storage.sql` — creates the public product-image bucket and restricts image uploads, updates and deletes to authenticated admins.
 - `supabase/schema.sql` — database schema and row-level security setup.
 
@@ -28,12 +29,12 @@ The homepage enquiry list is a browser-side selection tool saved in local storag
 
 The sample catalogue is clearly marked as demo content. Replace it with the actual catalogue and verify all product specifications, images, prices and availability before publishing.
 
-The customer and administrator pages require a configured Supabase project. Add the Supabase project URL and public anon key to `js/config.js`. Never place a service-role key or private credential in browser code. Assign the first administrator securely through Supabase app metadata / a trusted server-side process; customer signup must never grant administrator permissions.
+The customer and administrator pages require a configured Supabase project. Add the Supabase project URL and public anon key to `js/config.js`. Never place a service-role key or private credential in browser code. Assign the first administrator securely through Supabase app metadata / a trusted server-side process; customer signup must never grant administrator permissions. Open `admin-login.html` to sign in. The first authorised admin sign-in guides the owner through authenticator-app MFA enrolment; later sign-ins require the current six-digit code. Use a unique, strong password for the owner account, keep it private, and store recovery information securely. Never share the authenticator setup secret or verification codes. The service-role key must never be placed in browser code.
 
 ## Production checklist
 1. Configure Supabase Auth, database and Storage.
 2. Apply and verify `supabase/schema.sql` and `supabase/storage.sql`; test all row-level security and Storage policies.
-3. Configure a trusted administrator account and test customer/admin access separation.
+3. Create/assign the trusted administrator account through Supabase Auth and server-controlled `app_metadata.role=admin`; configure Auth MFA/TOTP, enrol the owner through `admin-login.html`, and test customer/admin access separation.
 4. Connect real customer enquiries, orders, quotation records and order-status workflows.
 5. Configure Storage policies using `supabase/storage.sql`, then upload the actual product catalogue through the admin console.
 6. Configure a legitimate payment gateway only if online payments are required. Until then, no payment confirmation should be displayed.
