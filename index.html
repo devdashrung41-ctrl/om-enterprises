@@ -20,6 +20,60 @@ footer{background:#0c1724;color:#b2bdc8;padding:28px 0;font-size:10px;letter-spa
 @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#101b2a;padding:20px 25px;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{min-height:auto;padding:130px 0 65px}.hero-grid,.about-grid,.contact-box{grid-template-columns:1fr}.hero-grid{gap:15px}.visual{height:350px}.orbit{width:310px;height:310px}.product-stage{transform:scale(.8)}.section-head{display:block}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.about-grid{gap:35px}.trust-row{grid-template-columns:1fr 1fr}.contact-box{padding:25px}.foot{flex-direction:column;align-items:flex-start}}
 @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.brand{font-size:12px}.hero h1{font-size:49px}.visual{height:310px}.cards,.steps{grid-template-columns:1fr}.card{min-height:210px}.ticks{grid-template-columns:1fr}.about-copy h2,.contact h2{font-size:37px}section{padding:72px 0}.trust-item{font-size:9px}.trust-item b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Premium motion layer */
+:root{--gold-bright:#f1bd59}
+.hero{background:radial-gradient(ellipse at 78% 44%,#42627e 0%,#203b58 34%,#0b1a2d 75%)}
+.hero:after{content:"";position:absolute;right:-13%;top:8%;width:62vw;height:62vw;max-width:760px;max-height:760px;border:1px solid #e3b96725;border-radius:50%;box-shadow:0 0 0 45px #ffffff05,0 0 0 95px #ffffff03;pointer-events:none}
+.hero-grid{z-index:1}
+.hero h1{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation:heroIn 1.1s .12s both}
+.hero .actions{animation:heroIn 1.2s .22s both}
+.visual{perspective:900px}
+.product-stage{transform-style:preserve-3d;filter:drop-shadow(0 28px 30px #0005)}
+.sheet{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.folder{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.visual:hover .sheet{transform:translate3d(-14px,-8px,28px) rotate(3deg)}
+.visual:hover .folder{transform:translate3d(52px,30px,45px) rotate(15deg)}
+.orbit{animation:spin 25s linear infinite}
+.orb-dot{animation:pulse 2.3s ease-in-out infinite}
+.trust-item{transition:transform .3s,color .3s}
+.trust-item:hover{transform:translateY(-4px);color:#172536}
+.card{transform:translateY(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.card:after{content:"";position:absolute;inset:auto -40% -75% auto;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#d6ad6822,transparent 68%);transition:transform .5s}
+.card:hover{transform:translateY(-10px) scale(1.015);box-shadow:0 25px 55px #17243718}
+.card:hover:after{transform:translate(-25px,-25px) scale(1.25)}
+.card-num{display:inline-block;transition:transform .35s}
+.card:hover .card-num{transform:translateX(5px);color:#805e2e}
+.about-panel{isolation:isolate}
+.about-panel:before{content:"";position:absolute;width:270px;height:270px;right:-90px;top:35px;border:1px solid #d6ad6844;border-radius:50%;box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff05;animation:spin 38s linear infinite;z-index:-1}
+.step{transition:transform .35s}
+.step:hover{transform:translateY(-6px)}
+.step span{display:inline-block;transition:transform .35s}
+.step:hover span{transform:scale(1.18);color:#f1bd59}
+.btn,.nav-cta,.btn-outline{position:relative;overflow:hidden}
+.btn:after,.nav-cta:after{content:"";position:absolute;top:-80%;left:-45%;width:25%;height:260%;background:#fff8;transform:rotate(25deg) translateX(-180%);transition:transform .65s}
+.btn:hover:after,.nav-cta:hover:after{transform:rotate(25deg) translateX(700%)}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d6ad6855}50%{box-shadow:0 0 0 12px #d6ad6800}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero .lead,.hero .actions{animation:none}}
+
+.category-showcase{padding:82px 0;background:#fff}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.category-tile{min-height:170px;padding:23px;background:linear-gradient(145deg,#f8f8f7,#eceff1);border:1px solid #e2e5e7;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;transition:transform .4s,box-shadow .4s,border-color .4s}
+.category-tile:before{content:"";position:absolute;width:140px;height:140px;border:1px solid #d6ad6844;border-radius:50%;right:-55px;top:-60px;transition:transform .6s}
+.category-tile:hover{transform:translateY(-8px);box-shadow:0 18px 40px #14263c16;border-color:#d6ad68}
+.category-tile:hover:before{transform:scale(1.55)}
+.category-icon{font:46px Georgia;color:#1b3a58;height:65px;display:grid;place-items:center;transition:transform .5s}
+.category-tile:hover .category-icon{transform:translateY(-5px) rotate(-8deg) scale(1.12);color:#b58e52}
+.category-tile b{font:19px Georgia;font-weight:400}
+.category-tile small{font-size:10px;color:#77818c;margin-top:7px}
+.category-tile i{position:absolute;right:20px;bottom:18px;color:#a27d47;font-style:normal}
+.catalogue-cta{margin-top:22px;background:#11243a;color:white;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.catalogue-cta h3{font:25px Georgia;font-weight:400;margin:9px 0 0}
+@media(max-width:800px){.category-grid{grid-template-columns:repeat(2,1fr)}.catalogue-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.category-grid{grid-template-columns:1fr 1fr}.category-tile{padding:16px;min-height:155px}.category-tile b{font-size:16px}.category-tile small{font-size:9px}.category-icon{font-size:38px;height:52px}}
+
 </style>
 </head>
 <body>
@@ -27,6 +81,7 @@ footer{background:#0c1724;color:#b2bdc8;padding:28px 0;font-size:10px;letter-spa
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div class="reveal"><div class="eyebrow">MUMBAI · MAHARASHTRA · INDIA</div><h1>Equipping work.<br><em>Enabling progress.</em></h1><p class="lead">Dependable stationery, office supplies, printing materials and institutional procurement solutions — bringing the essentials of everyday work together.</p><div class="actions"><a class="btn" href="#services">EXPLORE OUR SOLUTIONS ↗</a><a class="btn-outline" href="#contact">CONTACT OUR TEAM</a></div></div><div class="visual reveal" aria-label="Abstract stationery and document display"><div class="orbit"><i class="orb-dot"></i></div><div class="product-stage"><div class="sheet"></div><div class="folder"></div></div><div class="stage-caption">Reliable essentials · Thoughtful service</div></div></div></section>
 <div class="trust"><div class="wrap trust-row"><div class="trust-item"><b>01</b> STATIONERY & OFFICE SUPPLIES</div><div class="trust-item"><b>02</b> PRINTING MATERIALS</div><div class="trust-item"><b>03</b> INSTITUTIONAL SUPPLY</div><div class="trust-item"><b>04</b> PRINT & COPY SERVICES</div></div></div>
+<section class="category-showcase"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">EXPLORE OUR RANGE</div><h2>Everything your<br>workplace needs.</h2></div><p>Browse our key supply categories. Your own product catalogue can be added and updated through the admin area.</p></div><div class="category-grid"><a class="category-tile reveal" href="catalogue.html"><span class="category-icon">✒</span><b>Writing & Stationery</b><small>Pens · Notebooks · Registers</small><i>↗</i></a><a class="category-tile reveal" href="catalogue.html"><span class="category-icon">▤</span><b>Paper Products</b><small>Copier · Specialty · Rolls</small><i>↗</i></a><a class="category-tile reveal" href="catalogue.html"><span class="category-icon">▣</span><b>Printer Supplies</b><small>Toner · Ink · Accessories</small><i>↗</i></a><a class="category-tile reveal" href="catalogue.html"><span class="category-icon">▱</span><b>Files & Folders</b><small>Organise · Store · Archive</small><i>↗</i></a><a class="category-tile reveal" href="catalogue.html"><span class="category-icon">⌘</span><b>Office Accessories</b><small>Desk and workplace essentials</small><i>↗</i></a><a class="category-tile reveal" href="catalogue.html"><span class="category-icon">◇</span><b>Institutional Supply</b><small>Corporate · Education · Government</small><i>↗</i></a></div><div class="catalogue-cta reveal"><div><span class="eyebrow">YOUR REQUIREMENT, OUR RESPONSE</span><h3>Explore the catalogue and build your enquiry.</h3></div><a class="btn" href="catalogue.html">VIEW CATALOGUE ↗</a></div></div></section>
 <section id="services"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">WHAT WE PROVIDE</div><h2>Essentials for every<br>kind of workplace.</h2></div><p>From everyday office requirements to larger institutional supply needs, OM ENTERPRISES brings multiple essentials under one roof.</p></div><div class="cards"><article class="card reveal"><span class="card-num">01 / SUPPLY</span><h3>Stationery & Office Supplies</h3><p>Everyday stationery, desk essentials and office consumables for business, education and institutional environments.</p><span class="arrow">↗</span></article><article class="card reveal"><span class="card-num">02 / PRINT</span><h3>Paper & Printing Materials</h3><p>Paper products, printing materials and related supplies to support regular office and operational requirements.</p><span class="arrow">↗</span></article><article class="card reveal"><span class="card-num">03 / HARDWARE</span><h3>Printer Cartridges & Toners</h3><p>Printer consumables and cartridge requirements for offices and organisations. Product details can be confirmed by enquiry.</p><span class="arrow">↗</span></article><article class="card reveal"><span class="card-num">04 / SERVICE</span><h3>Printing & Photocopying</h3><p>Practical print and photocopy support for routine business and document needs.</p><span class="arrow">↗</span></article><article class="card reveal"><span class="card-num">05 / B2B</span><h3>Corporate & Wholesale Supply</h3><p>Supply support for corporate offices, wholesale buyers and organisations with recurring requirements.</p><span class="arrow">↗</span></article><article class="card reveal"><span class="card-num">06 / INSTITUTIONAL</span><h3>Government & Institutional</h3><p>Institutional procurement and GeM-related supply participation for eligible products and requirements.</p><span class="arrow">↗</span></article></div></div></section>
 <section class="about" id="about"><div class="wrap about-grid"><div class="about-panel reveal"><div class="eyebrow">ABOUT THE BUSINESS</div><div><strong>OM<br>ENTERPRISES</strong><p>A Mumbai-based business focused on practical supply solutions for offices, institutions and organisations.</p></div></div><div class="about-copy reveal"><div class="eyebrow">A DEPENDABLE SUPPLY PARTNER</div><h2>Built around the needs of working organisations.</h2><p>OM ENTERPRISES serves a broad range of stationery and office supply requirements, including wholesale distribution, printer consumables, paper products, corporate supplies and printing services.</p><p>We aim to make sourcing straightforward through clear communication, responsive enquiry handling and a practical understanding of institutional requirements.</p><div class="ticks"><div class="tick">Business & wholesale supply</div><div class="tick">Corporate office essentials</div><div class="tick">Educational institutions</div><div class="tick">Government procurement</div></div></div></div></section>
 <section class="process" id="process"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">A CLEARER WAY TO SOURCE</div><h2>From requirement<br>to response.</h2></div><p>Share what your organisation needs. Our team can review the requirement and respond with the relevant product or service information.</p></div><div class="steps"><div class="step reveal"><span>01</span><h3>Tell us what you need</h3><p>Share product names, specifications, quantities or service requirements.</p></div><div class="step reveal"><span>02</span><h3>We review the details</h3><p>We assess the enquiry and identify the relevant supply category.</p></div><div class="step reveal"><span>03</span><h3>Discuss the options</h3><p>Confirm availability, specifications and commercial details directly.</p></div><div class="step reveal"><span>04</span><h3>Move forward</h3><p>Coordinate the next steps for your office or institutional requirement.</p></div></div></div></section>
