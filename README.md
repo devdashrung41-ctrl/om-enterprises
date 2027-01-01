@@ -9,7 +9,8 @@ Premium responsive corporate ecommerce and enquiry experience for OM ENTERPRISES
 - `products.json` — illustrative starter catalogue. Items are demo entries and do not represent confirmed stock, pricing or availability.
 - `catalogue.html` — existing searchable catalogue page.
 - `account-login.html`, `account.html` — existing customer account interface.
-- `admin.html` — existing administrator catalogue interface with Supabase role check.
+- `admin.html` — secure administrator console for product CRUD, category management, product image uploads and enquiry status updates. Access requires the server-assigned Supabase `app_metadata.role=admin`.
+- `supabase/storage.sql` — creates the public product-image bucket and restricts image uploads, updates and deletes to authenticated admins.
 - `supabase/schema.sql` — database schema and row-level security setup.
 
 ## Run locally
@@ -31,10 +32,10 @@ The customer and administrator pages require a configured Supabase project. Add 
 
 ## Production checklist
 1. Configure Supabase Auth, database and Storage.
-2. Apply and verify `supabase/schema.sql` and all row-level security policies.
+2. Apply and verify `supabase/schema.sql` and `supabase/storage.sql`; test all row-level security and Storage policies.
 3. Configure a trusted administrator account and test customer/admin access separation.
 4. Connect real customer enquiries, orders, quotation records and order-status workflows.
-5. Configure storage policies and upload the actual product catalogue.
+5. Configure Storage policies using `supabase/storage.sql`, then upload the actual product catalogue through the admin console.
 6. Configure a legitimate payment gateway only if online payments are required. Until then, no payment confirmation should be displayed.
 7. Add verified business policies, delivery terms, GST details and privacy information.
 8. Test mobile layouts, forms, access controls and deployment URLs before public launch.
