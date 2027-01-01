@@ -1,0 +1,86 @@
+[
+  {
+    "id": "st-001",
+    "name": "Ball Pens & Writing Instruments",
+    "category": "Stationery",
+    "description": "Everyday writing instruments for offices, schools and institutional use.",
+    "symbol": "✎"
+  },
+  {
+    "id": "st-002",
+    "name": "Notebooks & Registers",
+    "category": "Stationery",
+    "description": "Notebooks, registers and record-keeping stationery in commonly requested formats.",
+    "symbol": "▤"
+  },
+  {
+    "id": "st-003",
+    "name": "Files, Folders & Envelopes",
+    "category": "Stationery",
+    "description": "Document filing, organisation and office correspondence essentials.",
+    "symbol": "▱"
+  },
+  {
+    "id": "st-004",
+    "name": "Desk & Office Accessories",
+    "category": "Stationery",
+    "description": "Staplers, punches, clips, tape dispensers and everyday desk accessories.",
+    "symbol": "⌁"
+  },
+  {
+    "id": "pp-001",
+    "name": "A4 Copier Paper",
+    "category": "Paper Products",
+    "description": "A4 copier paper options for routine office printing and photocopying.",
+    "symbol": "▧"
+  },
+  {
+    "id": "pp-002",
+    "name": "Paper Rolls & Specialty Paper",
+    "category": "Paper Products",
+    "description": "Paper rolls and other paper formats subject to specification and availability.",
+    "symbol": "▤"
+  },
+  {
+    "id": "pr-001",
+    "name": "Printer Toner Cartridges",
+    "category": "Printer Consumables",
+    "description": "Toner cartridge requirements across supported printer makes and models. Share the exact model for a match.",
+    "symbol": "▣"
+  },
+  {
+    "id": "pr-002",
+    "name": "Inkjet Cartridges",
+    "category": "Printer Consumables",
+    "description": "Ink cartridge enquiries for compatible printer models. Confirm make and model before quotation.",
+    "symbol": "▰"
+  },
+  {
+    "id": "pr-003",
+    "name": "Printer Accessories & Supplies",
+    "category": "Printer Consumables",
+    "description": "Related printer consumables and accessories based on your equipment requirements.",
+    "symbol": "⌘"
+  },
+  {
+    "id": "sv-001",
+    "name": "Printing & Photocopying",
+    "category": "Services",
+    "description": "Enquire about printing and photocopying support for business and document needs.",
+    "symbol": "▥"
+  },
+  {
+    "id": "in-001",
+    "name": "Corporate Office Supply",
+    "category": "Institutional Supply",
+    "description": "Consolidated stationery and office supply enquiries for corporate teams and workplaces.",
+    "symbol": "◫"
+  },
+  {
+    "id": "in-002",
+    "name": "Institutional & Government Supply",
+    "category": "Institutional Supply",
+    "description": "Institutional supply enquiries and GeM-related procurement support for eligible requirements.",
+    "symbol": "◇"
+  }
+]
