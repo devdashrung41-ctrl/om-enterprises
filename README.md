@@ -1,30 +1,43 @@
 # OM ENTERPRISES Website
 
-Premium responsive website for OM ENTERPRISES, Mumbai, Maharashtra.
+Premium responsive corporate ecommerce and enquiry experience for OM ENTERPRISES, Mumbai, Maharashtra.
 
-## Current modules
-- `index.html` — responsive company homepage and services overview.
-- `catalogue.html` — searchable product catalogue, category filters, local enquiry cart and WhatsApp enquiry handoff.
-- `products.json` — starter catalogue data (12 sample entries; verify/replace with actual inventory and specifications).
+## Current homepage build
+- `index.html` — premium futuristic homepage with responsive navigation, company profile, service lines, institutional procurement section and contact details.
+- `assets/css/site.css` — shared luxury navy / champagne-gold visual system, metallic-inspired borders, micro-grid and noise textures, glass surfaces, responsive layouts and reduced-motion support.
+- `js/home.js` — product search, category filters, sorting, 3D pointer tilt, enquiry drawer, local enquiry selection and WhatsApp handoff.
+- `products.json` — illustrative starter catalogue. Items are demo entries and do not represent confirmed stock, pricing or availability.
+- `catalogue.html` — existing searchable catalogue page.
+- `account-login.html`, `account.html` — existing customer account interface.
+- `admin.html` — existing administrator catalogue interface with Supabase role check.
+- `supabase/schema.sql` — database schema and row-level security setup.
 
 ## Run locally
-Open `index.html` in a browser. The catalogue page loads `products.json` using fetch, so run the repository through a local static web server or GitHub Pages rather than opening catalogue.html as a file URL.
+Serve the repository root using a local static web server, then open `index.html`. Do not open pages directly as file URLs because the catalogue data is loaded with `fetch()`.
 
-## Business contact shown on site
-- Phone: +91 90827 07383
+## Business information displayed
+- OM ENTERPRISES
+- Mumbai, Maharashtra, India
+- Phone / WhatsApp: +91 90827 07383
 - Email: om_enterprise@yahoo.com
-- Location: Mumbai, Maharashtra, India
+- Additional contact / payment contact: +91 81692 80318
 
-## Important implementation status
-The current catalogue is a frontend enquiry prototype. It does not take payments, confirm orders, store customer enquiries centrally, or provide authenticated customer/admin accounts. The browser cart uses local storage on the customer's device.
+## Important functionality and launch status
+The homepage enquiry list is a browser-side selection tool saved in local storage. It hands the selected products to WhatsApp; it is not an order placement, payment, stock reservation or payment confirmation system.
 
-A production admin dashboard and customer accounts require a backend with authentication, database, storage, server-side authorization and deployment configuration. Never put service-role keys or private credentials in browser JavaScript. Configure the first admin through a secure server-side process; public users must not be able to create admin accounts or edit catalogue records.
+The sample catalogue is clearly marked as demo content. Replace it with the actual catalogue and verify all product specifications, images, prices and availability before publishing.
 
-## Recommended production backend
-Use Supabase (Auth, Postgres and Storage) with Row Level Security:
-- Public visitors: read published catalogue entries only.
-- Authenticated customers: create and read only their own enquiries/orders.
-- Admin: manage catalogue, categories, images and incoming enquiries.
-- Admin privileges: assigned server-side to a verified account; never based on a client-supplied role field.
+The customer and administrator pages require a configured Supabase project. Add the Supabase project URL and public anon key to `js/config.js`. Never place a service-role key or private credential in browser code. Assign the first administrator securely through Supabase app metadata / a trusted server-side process; customer signup must never grant administrator permissions.
 
-Before launch, confirm the actual product list, makes/models, specifications, pricing policy, delivery details, GST/business registration display preferences and privacy/terms content.
+## Production checklist
+1. Configure Supabase Auth, database and Storage.
+2. Apply and verify `supabase/schema.sql` and all row-level security policies.
+3. Configure a trusted administrator account and test customer/admin access separation.
+4. Connect real customer enquiries, orders, quotation records and order-status workflows.
+5. Configure storage policies and upload the actual product catalogue.
+6. Configure a legitimate payment gateway only if online payments are required. Until then, no payment confirmation should be displayed.
+7. Add verified business policies, delivery terms, GST details and privacy information.
+8. Test mobile layouts, forms, access controls and deployment URLs before public launch.
+
+## Deployment
+The repository is prepared for static hosting such as GitHub Pages or another static host. A configured Supabase project is still required for real authentication and database-backed features. GitHub Pages alone does not provide a secure backend.
