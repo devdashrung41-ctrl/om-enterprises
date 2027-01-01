@@ -7,7 +7,7 @@ Premium responsive corporate ecommerce and enquiry experience for OM ENTERPRISES
 - `assets/css/site.css` — shared luxury navy / champagne-gold visual system, metallic-inspired borders, micro-grid and noise textures, glass surfaces, responsive layouts and reduced-motion support.
 - `js/home.js` — product search, category filters, sorting, 3D pointer tilt, enquiry drawer, local enquiry selection and WhatsApp handoff.
 - `products.json` — illustrative starter catalogue. Items are demo entries and do not represent confirmed stock, pricing or availability.
-- `catalogue.html` — existing searchable catalogue page.
+- `catalogue.html` — searchable catalogue that loads published products from Supabase when configured, falls back to clearly illustrative starter entries, and submits signed-in customer enquiry lists to the database.
 - `account-login.html`, `account.html` — existing customer account interface.
 - `admin-login.html` — owner sign-in with Supabase email/password and authenticator-app MFA (six-digit TOTP).
 - `admin.html` — secure administrator console for product CRUD, category management, product image uploads and enquiry status updates. Access requires the server-assigned Supabase `app_metadata.role=admin` and MFA assurance level `aal2`.
@@ -35,7 +35,8 @@ The customer and administrator pages require a configured Supabase project. Add 
 1. Configure Supabase Auth, database and Storage.
 2. Apply and verify `supabase/schema.sql` and `supabase/storage.sql`; test all row-level security and Storage policies.
 3. Create/assign the trusted administrator account through Supabase Auth and server-controlled `app_metadata.role=admin`; configure Auth MFA/TOTP, enrol the owner through `admin-login.html`, and test customer/admin access separation.
-4. Connect real customer enquiries, orders, quotation records and order-status workflows.
+4. Apply `supabase/customer-enquiry-rpc.sql` (also included in the main schema) to enable transactional, authenticated customer enquiry submissions. The customer catalogue enquiry list is saved to `customer_enquiries` and `enquiry_items`; WhatsApp remains a separate manual handoff.
+5. Admin can review enquiries and update order fulfilment/tracking/invoice references. Customer dashboards show their own profile, enquiries, requested items and order updates. Order creation/payment processing is not enabled until a trusted order-creation workflow and payment gateway are configured.
 5. Configure Storage policies using `supabase/storage.sql`, then upload the actual product catalogue through the admin console.
 6. Configure a legitimate payment gateway only if online payments are required. Until then, no payment confirmation should be displayed.
 7. Add verified business policies, delivery terms, GST details and privacy information.
